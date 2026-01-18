@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: movie-streaming-localstack
+    ports:
+      - "4566:4566"   # LocalStack edge service
+    environment:
+      - SERVICES=s3,sqs
+      - DEFAULT_REGION=us-east-1
+      - DEBUG=1
+    volumes:
+      - "localstack-data:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./setup-localstack.sh:/etc/localstack/init/ready.d/setup-localstack.sh"
+    networks:
+      - movie-streaming-network
+
+networks:
+  movie-streaming-network:
+    driver: bridge
+
+volumes:
+  localstack-data:
+
